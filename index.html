@@ -144,7 +144,51 @@ h1 span{display:block}
 .foot{position:relative;z-index:4;margin-top:clamp(1.25rem,2.4vw,2rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.95rem;color:var(--peach)}
 .foot a{color:inherit;text-underline-offset:.2em;padding:.65rem 0;margin:-.65rem 0}
 .foot a:hover{color:var(--paper)}
-a:focus-visible{outline:3px solid var(--paper);outline-offset:4px;border-radius:999px}
+a:focus-visible,.join:focus-visible{outline:3px solid var(--paper);outline-offset:4px;border-radius:999px}
+.ways{display:flex;flex-wrap:wrap;gap:.75rem}
+.join{min-height:60px;padding:.9rem 1.6rem;border:2px solid var(--peach);border-radius:999px;background:none;color:var(--paper);font:inherit;font-size:1.15rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,transform .3s var(--out)}
+.join:hover{background:var(--paper);color:var(--ink)}
+.join:active,.send:active{transform:scale(.97)}
+
+/* sign-up pop-up */
+.pop{width:min(27rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);margin:auto;overflow:auto;overscroll-behavior:contain;border:0;border-radius:24px;padding:clamp(1.4rem,5vw,2rem);background:var(--paper);color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .16s ease-in,transform .16s ease-in,overlay .16s allow-discrete,display .16s allow-discrete}
+.pop::backdrop{background:rgba(31,31,28,.62);opacity:0;transition:opacity .16s ease-in,overlay .16s allow-discrete,display .16s allow-discrete}
+.pop[open],.pop[open]::backdrop{opacity:1;transform:none;transition-duration:.26s;transition-timing-function:var(--out)}
+@starting-style{.pop[open]{opacity:0;transform:translateY(14px)}.pop[open]::backdrop{opacity:0}}
+.pop [hidden]{display:none}
+.eye{display:block;width:52px;height:52px;margin-bottom:1rem}
+.eye circle:last-child{transform-origin:50px 50px}
+.close{position:absolute;top:.75rem;right:.75rem;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.close:hover{background:var(--peach)}
+.pop h2{font-size:1.65rem;font-weight:600;line-height:1.15;letter-spacing:-.015em;text-wrap:balance;outline:0}
+.pop h2+p{margin-top:.5rem}
+.field{margin-top:1.1rem}
+.field label{display:block;font-weight:600;margin-bottom:.35rem}
+.box{display:flex;align-items:center;border:1.5px solid #77775F;border-radius:12px;background:#FFFCF6}
+.box span{padding-left:.9rem}
+.box input{flex:1;min-width:0;width:100%;min-height:50px;padding:.6rem .9rem;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-size:1.1rem;outline:0}
+.box span+input{padding-left:.5rem}
+.box:focus-within{border-color:var(--olive);box-shadow:0 0 0 2px var(--olive)}
+.bad .box{border-color:#9B2C1F}
+.err{margin-top:.35rem;color:#9B2C1F;font-size:.98rem}
+.err:empty{display:none}
+.agree{display:grid;grid-template-columns:auto 1fr;gap:.75rem;margin-top:1.1rem;padding:.3rem 0;font-size:.98rem;line-height:1.45;cursor:pointer}
+.agree input{width:24px;height:24px;accent-color:var(--olive);cursor:pointer}
+.send{width:100%;min-height:54px;margin-top:1.1rem;border:0;border-radius:999px;background:var(--olive);color:var(--paper);font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer;transition:background-color .2s,transform .3s var(--out)}
+.send:hover{background:var(--olive-deep)}
+.send[aria-disabled=true]{background:var(--olive-deep);cursor:progress}
+.small{margin-top:.8rem;font-size:.95rem;text-align:center}
+.small a{display:inline-block;padding:.4rem 0;color:inherit;text-underline-offset:.2em}
+.pop :is(button,a,.agree input):focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.hp{position:absolute;left:-9999px}
+@media (max-width:640px){
+  .join{min-height:48px;padding:.6rem 1.15rem;font-size:1rem}
+  .ways{gap:.6rem}
+}
+@media (max-height:640px){.eye{display:none}.pop h2{padding-right:2.5rem}}
+@media (prefers-reduced-motion:reduce){.pop,.pop[open]{transform:none}@starting-style{.pop[open]{transform:none}}}
+@media (prefers-reduced-motion:no-preference){.done .eye circle:last-child{animation:wink .5s ease-in-out .35s 2}}
+@keyframes wink{50%{transform:scaleY(.1)}}
 @media (max-width:640px){
   .l2{display:none}
   .l1{--x:70%;--drop:clamp(170px,33svh,330px)}
@@ -210,11 +254,34 @@ a:focus-visible{outline:3px solid var(--paper);outline-offset:4px;border-radius:
 <div><p class="tag"><span class="k1">Eat.</span> <span class="k2">Sip.</span> <span class="k3">Hang&nbsp;out.</span></p>
 <p class="for">For <span class="k1">sudden cravings</span>, <span class="k2">one-more-minute chats</span> and <span class="k3">evenings with no plan at all</span>.</p></div>
 <div class="action"><p class="why">Be the first to know when we open.</p>
-<a class="follow" href="https://www.instagram.com/apnaspot.official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>Follow us on Instagram</a></div>
+<div class="ways"><a class="follow" href="https://www.instagram.com/apnaspot.official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>Follow us on Instagram</a>
+<button class="join" type="button" aria-haspopup="dialog">Get WhatsApp updates</button></div></div>
 </div>
 <div class="foot"><p>&copy; 2026 Apna Spot</p><a href="privacy.html">Privacy</a></div>
 </footer>
 </div>
+<dialog class="pop" aria-labelledby="pop-title">
+<button class="close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+<svg class="eye" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="35.39" fill="none" stroke="#1F1F1C" stroke-width="25.23"/><circle cx="50" cy="50" r="12.48" fill="#4F5B30"/></svg>
+<div class="ask">
+<h2 id="pop-title" tabindex="-1" autofocus>Save your spot</h2>
+<p>We&rsquo;re opening soon in Bhubaneswar. Leave your number and we&rsquo;ll WhatsApp you the date and opening offers.</p>
+<form novalidate>
+<div class="field"><label for="su-name">Name</label><div class="box"><input id="su-name" name="name" autocomplete="name" maxlength="60" required aria-describedby="e-name"></div><p class="err" id="e-name"></p></div>
+<div class="field"><label for="su-phone">WhatsApp number</label><div class="box"><span id="cc">+91</span><input id="su-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="cc e-phone"></div><p class="err" id="e-phone"></p></div>
+<label class="agree"><input type="checkbox" name="consent" value="yes" required aria-describedby="e-consent"><span>I&rsquo;m 18 or older, and Apna Spot can send me opening news and offers on WhatsApp. I can reply STOP anytime.</span></label><p class="err" id="e-consent"></p>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="send" type="submit">Save my spot</button>
+<p class="err" id="e-form" role="alert"></p>
+<p class="small"><a href="privacy.html">How we use your details</a></p>
+</form>
+</div>
+<div class="thanks" hidden>
+<h2 tabindex="-1">Your spot is saved</h2>
+<p>We&rsquo;ll WhatsApp you before we open. Bring the gang.</p>
+<button class="send bye" type="button">Done</button>
+</div>
+</dialog>
 <script>
 const mark=document.querySelector('.wordmark'),dot=mark.querySelector('.dot'),ring=mark.querySelector('.ring');
 // the dot in the "o" watches the cursor, then goes back to looking around
@@ -226,6 +293,40 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
     clearTimeout(rest);rest=setTimeout(()=>{mark.classList.remove('watching');dot.style.removeProperty('--lx');dot.style.removeProperty('--ly')},2500);
   },{passive:true});
 }
+
+// sign-up pop-up: opens by itself once, then only from the button or apnaspot.co/#join
+const pop=document.querySelector('.pop'),form=pop.querySelector('form'),send=form.querySelector('.send'),KEY='apna-popup';
+const seen=v=>{try{if(v)localStorage.setItem(KEY,v);return localStorage.getItem(KEY)}catch{return v||null}};
+const openPop=()=>{if(!pop.open){pop.showModal();seen(seen()||'seen')}};
+document.querySelector('.join').addEventListener('click',openPop);
+pop.querySelector('.close').addEventListener('click',()=>pop.close());
+pop.querySelector('.bye').addEventListener('click',()=>pop.close());
+pop.addEventListener('mousedown',e=>{if(e.target!==pop)return;const r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()});
+const fromLink=()=>{if(location.hash==='#join')openPop()};
+addEventListener('hashchange',fromLink);fromLink();
+if(!seen())setTimeout(()=>{if(!seen()&&!document.hidden)openPop()},5000);
+const clean=v=>{let d=v.replace(/\D/g,'');if(d.length>10)d=d.replace(/^(00)?91|^0/,'');return d};
+const check={
+  name:v=>v.trim()?'':'Enter your name.',
+  phone:v=>/^[6-9]\d{9}$/.test(clean(v))?'':'Enter a 10-digit Indian mobile number.',
+  consent:()=>form.consent.checked?'':'Tick the box so we can message you.'
+};
+const show=n=>{const f=form.elements[n],m=check[n](f.value);document.getElementById('e-'+n).textContent=m;f.toggleAttribute('aria-invalid',false);if(m)f.setAttribute('aria-invalid','true');f.closest('.field')?.classList.toggle('bad',!!m);return !m};
+for(const n in check)form.elements[n].addEventListener(n==='consent'?'change':'input',e=>{if(e.target.hasAttribute('aria-invalid'))show(n)});
+let busy=false;
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const bad=Object.keys(check).filter(n=>!show(n)),oops=document.getElementById('e-form');oops.textContent='';
+  if(bad.length){form.elements[bad[0]].focus();return}
+  busy=true;send.setAttribute('aria-disabled','true');send.textContent='Saving\u2026';
+  try{
+    const r=await fetch('https://script.google.com/macros/s/AKfycbx2pqqu4I-NWhmxm51B7tcwV0m67_N9jwDLVnRULWs3sf6vil09OebZ7vWQNutx0ZXM/exec',{method:'POST',signal:AbortSignal.timeout(20000),body:new URLSearchParams({name:form.elements.name.value.trim(),phone:clean(form.phone.value),consent:'yes',website:form.website.value})});
+    if(!(await r.json()).ok)throw 0;
+    seen('joined');form.reset();
+    pop.querySelector('.ask').hidden=true;const t=pop.querySelector('.thanks');t.hidden=false;pop.classList.add('done');pop.setAttribute('aria-label','Your spot is saved');pop.removeAttribute('aria-labelledby');t.querySelector('h2').focus();
+  }catch{oops.textContent='That didn\u2019t save. Check your connection and try again.'}
+  busy=false;send.removeAttribute('aria-disabled');send.textContent='Save my spot';
+});
 </script>
 </body>
 </html>
