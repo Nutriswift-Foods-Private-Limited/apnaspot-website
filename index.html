@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apna Spot | Coming soon to Bhubaneswar</title>
+<meta name="description" content="Apna Spot is coming soon to Bhubaneswar. Eat. Sip. Hang out.">
+<meta name="theme-color" content="#4F5B30">
+<link rel="canonical" href="https://apnaspot.co/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apnaspot.co/">
+<meta property="og:title" content="Apna Spot is coming soon to Bhubaneswar">
+<meta property="og:description" content="Eat. Sip. Hang out.">
+<meta property="og:image" content="https://apnaspot.co/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EBDD; --peach:#EDD7BB; --olive:#4F5B30; --olive-deep:#3C4624; --olive-dark:#2E361B; --ink:#1F1F1C; --wood:#B88A55;
+  --gutter:clamp(1.5rem,5vw,5rem); --out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--peach);color:var(--ink)}
+body{background:var(--olive-deep);color:var(--paper);font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.shop{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+
+/* the wall */
+.wall{position:relative;z-index:2;isolation:isolate;background:var(--olive);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3rem,9vw,6rem);padding:clamp(1.75rem,4.5vw,4rem) var(--gutter) 0}
+h1{font-size:clamp(2rem,5.2vw,4.75rem);font-weight:500;line-height:1.04;letter-spacing:-.025em}
+h1 span{display:block}
+.wordmark{display:block;width:100%;height:auto;overflow:visible;position:relative;z-index:3}
+.wordmark .ink{fill:var(--paper)}
+.wordmark .ring{stroke:var(--paper)}
+.wordmark .dot{fill:var(--peach);translate:var(--lx,0) var(--ly,0);transition:translate .35s var(--out)}
+
+/* pendant lamps */
+.lamps{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.lamp{position:absolute;z-index:-1;top:0;left:var(--x);width:var(--w);height:var(--drop);margin-left:calc(var(--w) / -2);transform-origin:50% 0;pointer-events:none}
+.cord{position:absolute;top:0;bottom:calc(var(--w) * .5);left:50%;width:3px;margin-left:-1.5px;background:var(--olive-dark)}
+.lamp svg{position:absolute;left:50%;bottom:0;overflow:visible;width:100%;margin-left:-50%}
+.l1{--x:58%;--w:clamp(64px,9vw,132px);--drop:clamp(150px,31vh,300px)}
+.l2{--x:75%;--w:clamp(64px,9vw,132px);--drop:clamp(130px,25vh,230px)}
+.l3{--x:91%;--w:clamp(64px,9vw,132px);--drop:clamp(120px,16vh,170px)}
+
+/* the counter */
+.counter{position:relative;background:repeating-linear-gradient(90deg,var(--olive-dark) 0 2px,var(--olive-deep) 2px 8px,#424D28 8px 18px,var(--olive-deep) 18px 24px);padding:calc(clamp(12px,1.5vw,22px) + 5vw + clamp(1.5rem,2.6vw,2.5rem)) var(--gutter) clamp(1.25rem,2vw,1.75rem)}
+.counter::before{content:"";position:absolute;inset:0 0 auto;height:clamp(12px,1.5vw,22px);background:linear-gradient(#D0A26B,var(--wood) 35%,#9C723F)}
+.counter::after{content:"";position:absolute;inset:clamp(12px,1.5vw,22px) 0 auto;height:clamp(60px,9vw,130px);background:linear-gradient(rgba(237,215,187,.42),rgba(237,215,187,.1) 45%,transparent);pointer-events:none}
+.row{position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.75rem 3rem}
+.tag{font-size:clamp(1.5rem,2.8vw,2.35rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+.for{margin-top:.5rem;max-width:30em;font-size:clamp(1rem,1.3vw,1.15rem);color:var(--peach);text-wrap:balance}
+.follow{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:60px;padding:.9rem 1.7rem .9rem 1.4rem;border-radius:999px;background:var(--peach);color:var(--ink);font-size:1.15rem;font-weight:600;white-space:nowrap;text-decoration:none;transition:background-color .2s,transform .3s var(--out)}
+.follow svg{width:28px;height:28px;flex:none}
+.follow:hover{background:var(--paper)}
+.follow:active{transform:scale(.97)}
+.why{margin-bottom:.7rem;font-size:clamp(1rem,1.3vw,1.15rem)}
+.foot{position:relative;z-index:4;margin-top:clamp(1.25rem,2.4vw,2rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.95rem;color:var(--peach)}
+a:focus-visible{outline:3px solid var(--paper);outline-offset:4px;border-radius:999px}
+@media (max-width:640px){
+  .l2{display:none}
+  .l1{--x:70%;--drop:clamp(170px,33svh,330px)}
+  .l3{--x:90%;--drop:clamp(110px,21svh,200px)}
+  .follow{min-height:48px;padding:.6rem 1.15rem .6rem .95rem;gap:.55rem;font-size:1rem}
+  .follow svg{width:22px;height:22px}
+}
+@media (max-width:360px){.l1{display:none}}
+@media (max-height:520px) and (min-width:641px){.l1{--drop:110px}.l2{--drop:84px}.l3{--drop:66px}}
+
+@media (prefers-reduced-motion:no-preference){
+  /* opening: the lamps come on */
+  .light{animation:lit 1.1s ease-out var(--on) both}
+  .wordmark,.counter::after{animation:warm 1.3s ease-out .3s both}
+  /* afterwards: lamps sway, light breathes, the "o" looks around */
+  .lamp{animation:sway var(--t) ease-in-out var(--d) infinite alternate}
+  .cone{animation:breathe 5s ease-in-out 2s infinite alternate}
+  .wordmark .dot{animation:look 11s var(--out) 2s infinite}
+  .wordmark.watching .dot{animation:none}
+}
+.l1{--on:.25s;--t:4.2s;--d:-1s}.l2{--on:.6s;--t:3.4s;--d:-2.6s}.l3{--on:.95s;--t:4.8s;--d:-3.4s}
+@keyframes lit{0%{opacity:0}25%{opacity:.7}40%{opacity:.3}100%{opacity:1}}
+@keyframes warm{from{opacity:.45}to{opacity:1}}
+@keyframes sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+@keyframes breathe{from{opacity:1}to{opacity:.72}}
+@keyframes look{
+  0%,8%{transform:translate(0,0) scaleY(1)}
+  12%,24%{transform:translate(-38px,8px)}
+  28%,40%{transform:translate(38px,8px)}
+  44%,56%{transform:translate(20px,-34px)}
+  60%,72%{transform:translate(0,0) scaleY(1)}
+  73.5%{transform:translate(0,0) scaleY(.1)}
+  75%,100%{transform:translate(0,0) scaleY(1)}
+}
+.wordmark .dot{transform-origin:3702px -247px}
+</style>
+</head>
+<body>
+<div class="shop">
+<main class="wall">
+<h1><span>Coming soon to</span> <span>Bhubaneswar.</span></h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDD7BB" stop-opacity=".5"/><stop offset=".5" stop-color="#EDD7BB" stop-opacity=".16"/><stop offset="1" stop-color="#EDD7BB" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#F3EBDD" stop-opacity=".75"/><stop offset="1" stop-color="#EDD7BB" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="lamps" aria-hidden="true">
+<div class="lamp l1"><i class="cord"></i><svg viewBox="0 0 132 74"><g class="light"><path class="cone" d="M14 70 L-120 520 H252 L118 70Z" fill="url(#beam)"/><circle cx="66" cy="72" r="62" fill="url(#halo)"/></g><path d="M55 0h22v14c30 5 51 27 53 56H2C4 41 25 19 55 14Z" fill="#2E361B"/><path d="M2 70h128" stroke="#EDD7BB" stroke-width="3"/><path class="light" d="M50 71.500a16 14 0 0 0 32 0Z" fill="#F3EBDD"/></svg></div>
+<div class="lamp l2"><i class="cord"></i><svg viewBox="0 0 132 74"><g class="light"><path class="cone" d="M14 70 L-120 520 H252 L118 70Z" fill="url(#beam)"/><circle cx="66" cy="72" r="62" fill="url(#halo)"/></g><path d="M55 0h22v14c30 5 51 27 53 56H2C4 41 25 19 55 14Z" fill="#2E361B"/><path d="M2 70h128" stroke="#EDD7BB" stroke-width="3"/><path class="light" d="M50 71.500a16 14 0 0 0 32 0Z" fill="#F3EBDD"/></svg></div>
+<div class="lamp l3"><i class="cord"></i><svg viewBox="0 0 132 74"><g class="light"><path class="cone" d="M14 70 L-120 520 H252 L118 70Z" fill="url(#beam)"/><circle cx="66" cy="72" r="62" fill="url(#halo)"/></g><path d="M55 0h22v14c30 5 51 27 53 56H2C4 41 25 19 55 14Z" fill="#2E361B"/><path d="M2 70h128" stroke="#EDD7BB" stroke-width="3"/><path class="light" d="M50 71.500a16 14 0 0 0 32 0Z" fill="#F3EBDD"/></svg></div>
+</div>
+<svg class="wordmark" viewBox="52 -690 4275 690" role="img" aria-label="apna spot"><path transform="translate(24.80 0)" d="M259.5 10C215.5 10 175.96 -1 140.88 -23C105.79 -45 78.12 -74.92 57.88 -112.75C37.62 -150.58 27.5 -193.25 27.5 -240.75C27.5 -288.75 37.62 -331.71 57.88 -369.62C78.12 -407.54 105.79 -437.58 140.88 -459.75C175.96 -481.92 215.5 -493 259.5 -493C294.17 -493 325.17 -485.92 352.5 -471.75C379.83 -457.58 401.79 -438.08 418.38 -413.25C434.96 -388.42 443.83 -360.17 445 -328.5L445 -154.5C443.83 -122.83 435.08 -94.58 418.75 -69.75C402.42 -44.92 380.46 -25.42 352.88 -11.25C325.29 2.92 294.17 10 259.5 10ZM284 -111C320.67 -111 350.25 -123.21 372.75 -147.62C395.25 -172.04 406.5 -203.33 406.5 -241.5C406.5 -267.17 401.42 -289.79 391.25 -309.38C381.08 -328.96 366.83 -344.29 348.5 -355.38C330.17 -366.46 308.75 -372 284.25 -372C260.25 -372 239.08 -366.46 220.75 -355.38C202.42 -344.29 187.96 -328.92 177.38 -309.25C166.79 -289.58 161.5 -267 161.5 -241.5C161.5 -216 166.75 -193.42 177.25 -173.75C187.75 -154.08 202.21 -138.71 220.62 -127.62C239.04 -116.54 260.17 -111 284 -111ZM399.75 0L399.75 -129.75L420.75 -247.5L399.75 -364.25L399.75 -483L530 -483L530 0L399.75 0Z" class="ink"/><path transform="translate(567.50 0)" d="M326 10C291.17 10 259.75 2.92 231.75 -11.25C203.75 -25.42 181.38 -44.92 164.62 -69.75C147.88 -94.58 138.83 -122.83 137.5 -154.5L137.5 -326C138.83 -357.67 148 -386.12 165 -411.38C182 -436.62 204.49 -456.54 232.47 -471.12C260.46 -485.71 291.64 -493 326 -493C370.67 -493 410.67 -481.92 446 -459.75C481.33 -437.58 509.17 -407.54 529.5 -369.62C549.83 -331.71 560 -288.75 560 -240.75C560 -193.25 549.83 -150.58 529.5 -112.75C509.17 -74.92 481.33 -45 446 -23C410.67 -1 370.67 10 326 10ZM57.5 202.5L57.5 -483L189 -483L189 -356.11L166.75 -238.5L187.75 -121.5L187.75 202.5L57.5 202.5ZM303.14 -111C327.28 -111 348.54 -116.54 366.92 -127.62C385.31 -138.71 399.75 -154.09 410.25 -173.77C420.75 -193.44 426 -216.05 426 -241.59C426 -267.2 420.75 -289.79 410.25 -309.38C399.75 -328.96 385.33 -344.29 366.98 -355.38C348.64 -366.46 327.47 -372 303.48 -372C279.49 -372 258.21 -366.48 239.62 -355.45C221.04 -344.42 206.62 -329.09 196.38 -309.45C186.12 -289.83 181 -267.19 181 -241.53C181 -216.01 186.08 -193.42 196.25 -173.75C206.42 -154.08 220.79 -138.71 239.38 -127.62C257.96 -116.54 279.21 -111 303.14 -111Z" class="ink"/><path transform="translate(1135.00 0)" d="M382.5 0L382.5 -276.75C382.5 -305.58 373.5 -329.04 355.5 -347.12C337.5 -365.21 314.48 -374.25 286.44 -374.25C267.35 -374.25 250.47 -370.17 235.78 -362C221.09 -353.83 209.62 -342.38 201.38 -327.62C193.12 -312.88 189 -295.92 189 -276.75L137.75 -303.25C137.75 -340.75 145.96 -373.71 162.38 -402.12C178.79 -430.54 201.47 -452.79 230.42 -468.88C259.37 -484.96 292.16 -493 328.8 -493C364.43 -493 396.21 -484.17 424.12 -466.5C452.04 -448.83 474 -425.75 490 -397.25C506 -368.75 514 -338.33 514 -306L514 0L382.5 0ZM57.5 0L57.5 -483L189 -483L189 0L57.5 0Z" class="ink"/><path transform="translate(1676.50 0)" d="M259.5 10C215.5 10 175.96 -1 140.88 -23C105.79 -45 78.12 -74.92 57.88 -112.75C37.62 -150.58 27.5 -193.25 27.5 -240.75C27.5 -288.75 37.62 -331.71 57.88 -369.62C78.12 -407.54 105.79 -437.58 140.88 -459.75C175.96 -481.92 215.5 -493 259.5 -493C294.17 -493 325.17 -485.92 352.5 -471.75C379.83 -457.58 401.79 -438.08 418.38 -413.25C434.96 -388.42 443.83 -360.17 445 -328.5L445 -154.5C443.83 -122.83 435.08 -94.58 418.75 -69.75C402.42 -44.92 380.46 -25.42 352.88 -11.25C325.29 2.92 294.17 10 259.5 10ZM284 -111C320.67 -111 350.25 -123.21 372.75 -147.62C395.25 -172.04 406.5 -203.33 406.5 -241.5C406.5 -267.17 401.42 -289.79 391.25 -309.38C381.08 -328.96 366.83 -344.29 348.5 -355.38C330.17 -366.46 308.75 -372 284.25 -372C260.25 -372 239.08 -366.46 220.75 -355.38C202.42 -344.29 187.96 -328.92 177.38 -309.25C166.79 -289.58 161.5 -267 161.5 -241.5C161.5 -216 166.75 -193.42 177.25 -173.75C187.75 -154.08 202.21 -138.71 220.62 -127.62C239.04 -116.54 260.17 -111 284 -111ZM399.75 0L399.75 -129.75L420.75 -247.5L399.75 -364.25L399.75 -483L530 -483L530 0L399.75 0Z" class="ink"/><path transform="translate(2419.00 0)" d="M224.25 11.25C196.58 11.25 169.67 7.62 143.5 0.38C117.33 -6.88 93.21 -17.12 71.12 -30.38C49.04 -43.62 30 -59.5 14 -78L92.25 -157C108.75 -138.5 127.92 -124.46 149.75 -114.88C171.58 -105.29 195.83 -100.5 222.5 -100.5C243.83 -100.5 260.04 -103.62 271.12 -109.88C282.21 -116.12 287.75 -125.17 287.75 -137C287.75 -150.33 281.88 -160.58 270.12 -167.75C258.38 -174.92 243.25 -181.12 224.75 -186.38C206.25 -191.62 186.75 -197.29 166.25 -203.38C145.75 -209.46 126.21 -217.75 107.62 -228.25C89.04 -238.75 73.92 -253.21 62.25 -271.62C50.58 -290.04 44.75 -313.83 44.75 -343C44.75 -373.83 52.33 -400.54 67.5 -423.12C82.67 -445.71 104.17 -463.29 132 -475.88C159.83 -488.46 192.83 -494.75 231 -494.75C270.83 -494.75 306.96 -487.79 339.38 -473.88C371.79 -459.96 398.5 -439.08 419.5 -411.25L341 -332.25C326.33 -349.92 309.75 -362.79 291.25 -370.88C272.75 -378.96 253.08 -383 232.25 -383C212.58 -383 197.62 -380.04 187.38 -374.12C177.12 -368.21 172 -359.83 172 -349C172 -337.17 177.83 -327.92 189.5 -321.25C201.17 -314.58 216.25 -308.75 234.75 -303.75C253.25 -298.75 272.71 -293.04 293.12 -286.62C313.54 -280.21 333 -271.38 351.5 -260.12C370 -248.88 385.08 -233.92 396.75 -215.25C408.42 -196.58 414.25 -172.33 414.25 -142.5C414.25 -95.33 397.17 -57.92 363 -30.25C328.83 -2.58 282.58 11.25 224.25 11.25Z" class="ink"/><path transform="translate(2842.75 0)" d="M326 10C291.17 10 259.75 2.92 231.75 -11.25C203.75 -25.42 181.38 -44.92 164.62 -69.75C147.88 -94.58 138.83 -122.83 137.5 -154.5L137.5 -326C138.83 -357.67 148 -386.12 165 -411.38C182 -436.62 204.49 -456.54 232.47 -471.12C260.46 -485.71 291.64 -493 326 -493C370.67 -493 410.67 -481.92 446 -459.75C481.33 -437.58 509.17 -407.54 529.5 -369.62C549.83 -331.71 560 -288.75 560 -240.75C560 -193.25 549.83 -150.58 529.5 -112.75C509.17 -74.92 481.33 -45 446 -23C410.67 -1 370.67 10 326 10ZM57.5 202.5L57.5 -483L189 -483L189 -356.11L166.75 -238.5L187.75 -121.5L187.75 202.5L57.5 202.5ZM303.14 -111C327.28 -111 348.54 -116.54 366.92 -127.62C385.31 -138.71 399.75 -154.09 410.25 -173.77C420.75 -193.44 426 -216.05 426 -241.59C426 -267.2 420.75 -289.79 410.25 -309.38C399.75 -328.96 385.33 -344.29 366.98 -355.38C348.64 -366.46 327.47 -372 303.48 -372C279.49 -372 258.21 -366.48 239.62 -355.45C221.04 -344.42 206.62 -329.09 196.38 -309.45C186.12 -289.83 181 -267.19 181 -241.53C181 -216.01 186.08 -193.42 196.25 -173.75C206.42 -154.08 220.79 -138.71 239.38 -127.62C257.96 -116.54 279.21 -111 303.14 -111Z" class="ink"/><path transform="translate(3954.01 0)" d="M128.5 0L128.5 -683.5L260 -683.5L260 0L128.5 0ZM16 -368L16 -483L372.5 -483L372.5 -368L16 -368Z" class="ink"/><circle cx="3702.13" cy="-247.0" r="189.38" fill="none" class="ring" stroke-width="135"/><circle cx="3702.13" cy="-247.0" r="66.79" class="dot"/></svg>
+</main>
+<footer class="counter">
+<div class="row">
+<div><p class="tag">Eat. Sip. Hang out.</p>
+<p class="for">For sudden cravings, one-more-minute chats and evenings with no plan at all.</p></div>
+<div class="action"><p class="why">Be the first to know when we open.</p>
+<a class="follow" href="https://www.instagram.com/apnaspot.official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>Follow us on Instagram</a></div>
+</div>
+<div class="foot"><p>&copy; 2026 Apna Spot</p></div>
+</footer>
+</div>
+<script>
+const mark=document.querySelector('.wordmark'),dot=mark.querySelector('.dot'),ring=mark.querySelector('.ring');
+// the dot in the "o" watches the cursor, then goes back to looking around
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  let rest;
+  addEventListener('pointermove',e=>{
+    const r=ring.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y)||1,k=Math.min(d/3,40)/d;
+    mark.classList.add('watching');dot.style.setProperty('--lx',x*k+'px');dot.style.setProperty('--ly',y*k+'px');
+    clearTimeout(rest);rest=setTimeout(()=>{mark.classList.remove('watching');dot.style.removeProperty('--lx');dot.style.removeProperty('--ly')},2500);
+  },{passive:true});
+}
+</script>
+</body>
+</html>
