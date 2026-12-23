@@ -43,6 +43,10 @@ a{color:#EDD7BB;text-underline-offset:.2em}
 a:hover{color:#F3EBDD}
 a:focus-visible{outline:3px solid #F3EBDD;outline-offset:4px;border-radius:4px}
 .back{display:inline-block;padding:.6rem 0}
+.opt{margin-top:1rem;min-height:48px;padding:.7rem 1.4rem;border:2px solid #EDD7BB;border-radius:99px;background:none;color:#F3EBDD;font:inherit;font-weight:600;cursor:pointer}
+.opt:hover{background:#EDD7BB;color:#1F1F1C}
+.opt:focus-visible{outline:3px solid #F3EBDD;outline-offset:4px}
+.said{min-height:1.6em;color:#EDD7BB}
 .date{margin-top:2.5rem;color:#EDD7BB;font-size:1rem}
 </style>
 </head>
@@ -59,15 +63,39 @@ a:focus-visible{outline:3px solid #F3EBDD;outline-offset:4px;border-radius:4px}
 <p>Your browser also remembers that you have seen the sign-up box, so it doesn't keep popping up.</p>
 <h2>What we measure</h2>
 <p>We use Google Analytics to see how many people visit, roughly which city they are in, what kind of device they use, how they found us, and whether they tap our links. It helps us plan our opening.</p>
+<p>We also use the Meta Pixel on our home page. It tells Meta, the company behind Facebook and Instagram, that someone visited the page or signed up. This shows us which adverts work, and lets us show Apna Spot adverts to people who have visited. We never send Meta the name or number you type in.</p>
 <h2>Cookies</h2>
-<p>Google Analytics saves small cookies in your browser so it can tell a new visit from a returning one. We have switched off advertising cookies. If you visit from Europe, analytics cookies are off too.</p>
+<p>Google Analytics saves small cookies in your browser so it can tell a new visit from a returning one. We have switched off Google's advertising cookies.</p>
+<p>The Meta Pixel saves advertising cookies. Meta may match your visit to your Facebook or Instagram account and use it as its own policy describes. If your device is set to a European time zone, we don't load the Meta Pixel, and analytics cookies are off too.</p>
+
 <h2>Who else is involved</h2>
 <p>Google processes the analytics data and supplies the lettering on this page. GitHub hosts the site. Both receive your IP address when the page loads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites like ours</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+<p>Meta receives your IP address, your browser details and the page address through the Meta Pixel. See the <a href="https://www.facebook.com/privacy/policy/">Meta privacy policy</a>.</p>
+
 <h2>How to say no</h2>
 <p>You can block or clear cookies in your browser settings, or install <a href="https://tools.google.com/dlpage/gaoptout">Google's Analytics opt-out add-on</a>. The site works the same without them.</p>
+<p>To stop the Meta Pixel on this site, use this button. Your choice is saved in this browser. You can also change how Meta uses activity from other sites in your Facebook or Instagram ad settings.</p>
+<button class="opt" type="button">Turn off Meta Pixel</button>
+<p class="said" role="status"></p>
 <h2>Questions and complaints</h2>
 <p>Email Nutriswift Foods Private Limited at <a href="mailto:hello@apnaspot.co">hello@apnaspot.co</a>, or message Apna Spot on <a href="https://www.instagram.com/apnaspot.official/">Instagram</a>.</p>
 <p class="date">Last updated 23 December 2026<br>&copy; 2026 Nutriswift Foods Private Limited</p>
 </main>
+<script>
+const opt=document.querySelector('.opt'),said=document.querySelector('.said'),K='apna-no-pixel';
+const off=()=>{try{return localStorage.getItem(K)==='1'}catch{return false}};
+const label=()=>{opt.textContent=off()?'Turn Meta Pixel back on':'Turn off Meta Pixel'};
+opt.addEventListener('click',()=>{
+  try{
+    if(off())localStorage.removeItem(K);
+    else{
+      localStorage.setItem(K,'1');
+      for(const c of ['_fbp','_fbc'])for(const d of ['','; domain=.'+location.hostname])document.cookie=c+'=; max-age=0; path=/'+d;
+    }
+    label();said.textContent=off()?'The Meta Pixel is off in this browser.':'The Meta Pixel is on in this browser.';
+  }catch{said.textContent='Your browser blocked this change. Block cookies in your browser settings instead.'}
+});
+label();
+</script>
 </body>
 </html>

@@ -11,6 +11,21 @@
   gtag('js', new Date());
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSH9TRFN"></script>
+<!-- Meta Pixel: page views and sign-ups only, never names or numbers; off in Europe and for anyone who opts out -->
+<script>
+(()=>{
+  let off=navigator.globalPrivacyControl===true;
+  try{off=off||localStorage.getItem('apna-no-pixel')==='1'}catch{}
+  try{off=off||/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch{}
+  if(off)return;
+  const n=window.fbq=window._fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  n.push=n;n.loaded=true;n.version='2.0';n.queue=[];
+  const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(s);
+  fbq('set','autoConfig',false,'1705188737975899');
+  fbq('init','1705188737975899');
+  fbq('track','PageView');
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apna Spot | New Cafe Coming Soon in Bhubaneswar</title>
 <meta name="description" content="Apna Spot is a new cafe and hangout coming soon to Bhubaneswar, Odisha. Save your spot to get our opening date and early bird offers first, on WhatsApp.">
@@ -334,6 +349,7 @@ form.addEventListener('submit',async e=>{
   try{
     const r=await fetch('https://script.google.com/macros/s/AKfycbx2pqqu4I-NWhmxm51B7tcwV0m67_N9jwDLVnRULWs3sf6vil09OebZ7vWQNutx0ZXM/exec',{method:'POST',signal:AbortSignal.timeout(20000),body:new URLSearchParams({name:form.elements.name.value.trim(),phone:clean(form.phone.value),consent:'yes',website:form.website.value})});
     if(!(await r.json()).ok)throw 0;
+    window.fbq?.('track','Lead');
     seen('joined');const first=form.elements.name.value.trim().split(/\s+/)[0];form.reset();form.querySelectorAll('.good').forEach(x=>x.classList.remove('good'));
     pop.querySelector('.ask').hidden=true;const t=pop.querySelector('.thanks');t.hidden=false;if(first.length<=14)t.querySelector('h2').textContent='Your spot is saved, '+first;pop.classList.add('done');pop.setAttribute('aria-label','Your spot is saved');pop.removeAttribute('aria-labelledby');t.querySelector('h2').focus();
   }catch{oops.textContent='That didn\u2019t save. Check your internet and tap the button again.'}
