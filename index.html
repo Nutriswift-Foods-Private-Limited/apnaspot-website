@@ -345,7 +345,8 @@ h1{font-size:clamp(2.1rem,min(5.2vw,9svh),4.9rem)}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.25rem 4rem}
 
 /* eat: one craving at a time */
-.eat{--bg:#F2BE73;--fg:var(--ink);--d:var(--olive);--r:var(--paper);background:var(--bg);color:var(--fg);padding-top:calc(84px + clamp(1.5rem,3vw,3rem));padding-bottom:clamp(2.5rem,5vw,4.5rem);overflow:hidden;transition:background-color .6s,color .4s}
+.eat{--bg:#F2BE73;--fg:var(--ink);--d:var(--olive);--r:var(--paper);background:var(--bg);color:var(--fg);padding:0;transition:background-color .35s,color .25s}
+.hold{position:relative;padding:calc(84px + clamp(1.5rem,3vw,3rem)) var(--gutter) clamp(2.5rem,5vw,4.5rem);overflow:hidden}
 .eat[data-i="1"]{--bg:var(--paper);--r:#F2BE73}
 .eat[data-i="2"]{--bg:var(--peach)}
 .eat[data-i="3"]{--bg:var(--olive-dark);--fg:var(--paper);--d:#F2BE73;--r:var(--peach)}
@@ -369,6 +370,11 @@ h1{font-size:clamp(2.1rem,min(5.2vw,9svh),4.9rem)}
 .dish.on{opacity:1;visibility:visible}
 .dish .art{width:66%;translate:0 -3%;filter:drop-shadow(0 14px 10px rgba(31,31,28,.22))}
 .bit{position:absolute;width:calc(11% * var(--z));height:auto;transform:rotate(var(--r2,var(--r)));margin:-3% 0 0 -4%}
+
+/* pinned: each bit of scrolling brings the next craving */
+.eat.live{height:310svh}
+.live .hold{position:sticky;top:0;height:100svh;display:grid;align-items:center;padding-top:100px;padding-bottom:1.25rem}
+.live .dishes{width:min(100%,74svh,100svh - 150px)}
 
 /* sip */
 .sip{background:var(--olive);overflow:hidden;padding-bottom:0}
@@ -446,6 +452,7 @@ summary:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-r
   .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"word" "dish" "pick";gap:1.25rem}
   .word{font-size:clamp(2.9rem,14.4vw,5.5rem)}
   .dishes{width:min(100%,46svh,25rem)}
+  .live .hold{padding-top:96px;padding-bottom:1rem}.live .stage{gap:clamp(.5rem,2svh,1.25rem)}.live .dishes{width:min(100%,46svh,25rem,100svh - 27rem)}
   .pick{max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;justify-self:stretch}.pick button{padding:.5rem .25rem;font-size:1rem}
   .things>.xs{display:none}.things{gap:.4rem;padding:0 .9rem}.things>div{flex-basis:25vw}.things>.sl{flex-basis:14.5vw}
   .scene{--sy:42svh;--my:52svh}.live .scene{--my:46svh}.orb{width:min(44vw,22svh);margin-left:calc(min(44vw,22svh) / -2)}.hang .big{font-size:clamp(3.4rem,17.5vw,5.5rem);white-space:nowrap}.top2{height:12svh}
@@ -474,18 +481,18 @@ summary:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-r
   .counter::after{animation-delay:1.5s}
   .k1{--in:1.5s;--at:4s}.k2{--in:1.7s;--at:7s}.k3{--in:1.9s;--at:10s}.for{animation-delay:2.1s}
 
-  .word .swap>span{transform:translateY(55%) rotate(3deg);transition:opacity .2s,transform .35s,visibility 0s .35s}
-  .word .swap>.on{transform:none;transition:opacity .25s .12s,transform .6s cubic-bezier(.34,1.4,.64,1) .1s,visibility 0s}
+  .word .swap>span{transform:translateY(55%) rotate(3deg);transition:opacity .12s,transform .2s,visibility 0s .2s}
+  .word .swap>.on{transform:none;transition:opacity .15s .05s,transform .35s cubic-bezier(.34,1.4,.64,1) .05s,visibility 0s}
   .dish{transform:translateX(75%) rotate(70deg) scale(.4)}
-  .dish.on{transform:none;transition:transform .75s cubic-bezier(.3,1.25,.55,1),opacity .2s}
-  .dish.out{visibility:visible;transform:translateX(-75%) rotate(-70deg) scale(.4);transition:transform .45s cubic-bezier(.5,0,.9,.5),opacity .3s .15s}
-  .plate{transition:background-color .6s,border-color .6s}
+  .dish.on{transform:none;transition:transform .42s cubic-bezier(.3,1.2,.55,1),opacity .12s}
+  .live .dish .art{rotate:calc(var(--turn,0)*14deg)}
+  .dish.out{visibility:visible;transform:translateX(-75%) rotate(-70deg) scale(.4);transition:transform .28s cubic-bezier(.4,0,.9,.6),opacity .18s .1s}
+  .plate{transition:background-color .35s,border-color .35s}
   .bit{animation:drift 5s ease-in-out calc(var(--i)*-1.1s) infinite alternate;translate:calc(var(--mx,0)*var(--z)*22px) calc(var(--my,0)*var(--z)*22px)}
-  .pick button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--wood);transform:scaleX(0);transform-origin:0 50%}
-  .auto .pick button[aria-pressed=true]::after{animation:fill 4.2s linear both}
-  .js .drizzle{stroke-dasharray:1 2;stroke-dashoffset:1.06}.js .on .drizzle,.js .things .drizzle{stroke-dashoffset:0;transition:stroke-dashoffset .9s ease-in-out .45s}.js .on .drizzle.d2{transition-delay:.95s}
-  .js .dish:not(.on) .ly{transform:translateY(calc(var(--k)*-22px - 20px))}.dish.on .ly{transition:transform .45s cubic-bezier(.34,1.3,.64,1) calc(.35s + var(--k)*.09s)}
-  .js .dish:not(.on) .ooze{transform:scaleY(.2)}.ooze{transform-box:fill-box;transform-origin:50% 0}.dish.on .ooze{transition:transform .9s var(--out) .45s}
+  .pick button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--wood);transform:scaleX(var(--fill,0));transform-origin:0 50%}
+  .js .drizzle{stroke-dasharray:1 2;stroke-dashoffset:1.06}.js .on .drizzle,.js .things .drizzle{stroke-dashoffset:0;transition:stroke-dashoffset .5s ease-in-out .2s}.js .on .drizzle.d2{transition-delay:.45s}
+  .js .dish:not(.on) .ly{transform:translateY(calc(var(--k)*-22px - 20px))}.dish.on .ly{transition:transform .45s cubic-bezier(.34,1.3,.64,1) calc(.15s + var(--k)*.05s)}
+  .js .dish:not(.on) .ooze{transform:scaleY(.2)}.ooze{transform-box:fill-box;transform-origin:50% 0}.dish.on .ooze{transition:transform .5s var(--out) .2s}
 
   .steam path{animation:steam 3.2s linear calc(var(--i)*-.9s) infinite}
   .js .shelf:not(.in) .liquid{transform:translateY(160px)}.shelf .liquid{transition:transform 1.7s cubic-bezier(.3,.9,.4,1) var(--w,0s)}
@@ -506,7 +513,6 @@ summary:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-r
 @keyframes dawn{from{background-color:var(--olive-dark)}to{background-color:var(--olive)}}
 @keyframes land{0%{transform:translateY(-190%) rotate(-7deg)}62%{transform:none;animation-timing-function:ease-out}74%{transform:scale(1.06,.88)}88%{transform:scale(.98,1.04)}100%{transform:none}}
 @keyframes hop{0%,100%{transform:none}15%{transform:scale(1.07,.88)}45%{transform:translateY(-24%) scale(.97,1.05) rotate(3deg)}75%{transform:none}84%{transform:scale(1.05,.92)}}
-@keyframes fill{to{transform:scaleX(1)}}
 @keyframes drift{from{transform:rotate(var(--r)) translateY(-8%)}to{transform:rotate(calc(var(--r) + 14deg)) translateY(12%)}}
 @keyframes cheer{0%,100%{transform:none}25%{transform:rotate(-9deg) translateY(-4%)}55%{transform:rotate(7deg) translateY(-2%)}80%{transform:rotate(-3deg)}}
 @keyframes steam{0%{transform:translateY(10px);opacity:0}35%,60%{opacity:.85}100%{transform:translateY(-12px);opacity:0}}
@@ -554,6 +560,7 @@ summary:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-r
 </div>
 </div>
 <section class="sec eat" data-i="0" id="eat" aria-labelledby="h-eat">
+<div class="hold">
 <svg class="awning" aria-hidden="true"><defs><pattern id="aw" width="112" height="84" patternUnits="userSpaceOnUse"><path d="M0 0h56v56a28 28 0 0 1-56 0Z" fill="#3C4624"/><path d="M56 0h56v56a28 28 0 0 1-56 0Z" fill="#EDD7BB"/><path d="M0 0h112v10H0Z" fill="#1F1F1C" opacity=".16"/></pattern></defs><rect width="100%" height="84" fill="url(#aw)"/></svg>
 <div class="stage">
 <h2 class="word" id="h-eat"><span class="vh">Eat something spicy, cheesy, stacked, wrapped, sweet or made to share.</span><span aria-hidden="true">Eat something <span class="swap"><span class="on">spicy.</span><span class="">cheesy.</span><span class="">stacked.</span><span class="">wrapped.</span><span class="">to share.</span><span class="">sweet.</span></span></span></h2>
@@ -595,6 +602,7 @@ summary:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-r
 <g fill="#2B180F"><circle cx="60" cy="146" r="4"/><circle cx="82" cy="160" r="4"/><circle cx="126" cy="156" r="4"/></g>
 <circle cx="100" cy="84" r="38" fill="#F3EBDD"/><path d="M62 88c-4 22 14 18 16 28s14 12 16 0 12-4 16 4 14 2 14-8 16-6 14-24Z" fill="#F3EBDD"/><path d="M72 76a30 30 0 0 1 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
 <path class="ooze" d="M64 72c4-22 20-34 38-33s34 14 35 34c-3 14-11 10-13 2s-9-4-10 6-10 12-13 0-9-8-12-2-7 8-10 0-13 4-15-7Z" fill="#4A2B1C"/><circle cx="104" cy="34" r="11" fill="#B4472B"/><path d="M106 24c2-10 8-14 16-16" fill="none" stroke="#4F5B30" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+</div>
 </div>
 </section>
 <section class="sec sip" id="sip" aria-labelledby="h-sip">
@@ -733,22 +741,30 @@ const shop=document.querySelector('.shop'),wall=shop.querySelector('.wall');
 if(!calm)setInterval(()=>{if(!shop.classList.contains('rest')&&!document.hidden)letters.forEach((l,i)=>setTimeout(hop,i*85,l))},9000);
 wall.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=wall.getBoundingClientRect();wall.style.setProperty('--gx',e.clientX-r.left+'px');wall.style.setProperty('--gy',e.clientY-r.top+'px')},{passive:true});
 
-// eat: tap, swipe, or let it turn by itself until someone takes over
-const eat=document.querySelector('.eat'),picks=$('.pick button'),words=$('.swap>span'),dishes=$('.dish'),box=eat.querySelector('.dishes');
-let at=0,turn;
+// eat: scrolling serves the next craving; tap and swipe jump to one
+const eat=document.querySelector('.eat'),picks=$('.pick button'),words=$('.swap>span'),dishes=$('.dish'),box=eat.querySelector('.dishes'),hold=eat.querySelector('.hold'),stage=eat.querySelector('.stage');
+let at=0;
 const serve=n=>{
   n=(n+dishes.length)%dishes.length;if(n===at)return;
   dishes.forEach((d,i)=>{d.classList.toggle('out',i===at);d.classList.toggle('on',i===n)});
   words.forEach((w,i)=>w.classList.toggle('on',i===n));picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
   eat.dataset.i=at=n;
 };
-const stop=()=>{clearInterval(turn);turn=0;eat.classList.remove('auto');watch.disconnect()};
-const watch=new IntersectionObserver(e=>{const on=e[0].isIntersecting;clearInterval(turn);eat.classList.toggle('auto',on);if(on)turn=setInterval(()=>serve(at+1),4200)},{threshold:.6});
-if(!calm)watch.observe(eat.querySelector('.stage'));
-picks.forEach((b,i)=>{b.addEventListener('click',()=>{stop();serve(i)});b.addEventListener('focus',()=>b.matches(':focus-visible')&&stop())});
+const pinned=()=>eat.classList.contains('live');
+// pin only when everything fits the screen; otherwise it changes as it passes by
+const fit=()=>{if(calm)return;eat.classList.add('live');eat.classList.toggle('live',stage.offsetHeight<=hold.clientHeight-100);course()};
+const course=()=>{const r=eat.getBoundingClientRect(),h=pinned()?hold.offsetHeight:innerHeight;if(r.top>h||r.bottom<0)return;
+  const p=pinned()?-r.top/(r.height-h):(h*.55-r.top)/r.height,f=Math.min(dishes.length-.001,Math.max(0,p*dishes.length)),n=Math.floor(f);
+  if(pinned()){box.style.setProperty('--turn',(f-n-.5).toFixed(3));eat.style.setProperty('--fill',(f-n).toFixed(3))}
+  serve(n)};
+const go=n=>{n=(n+dishes.length)%dishes.length;if(!pinned())return serve(n);
+  const r=eat.getBoundingClientRect(),room=r.height-hold.offsetHeight;
+  scrollTo({top:scrollY+r.top+room*(n+.5)/dishes.length,behavior:r.top<=1&&-r.top<=room+1?'instant':'smooth'})};
+if(!calm){let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;course()})}},{passive:true});addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()}
+picks.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 let sx=null;
 box.addEventListener('pointerdown',e=>{sx=e.clientX});
-addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>36){stop();serve(at+(d<0?1:-1))}else if(box.contains(e.target)){stop();serve(at+1)}});
+addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>36)go(at+(d<0?1:-1));else if(box.contains(e.target))go(at+1)});
 addEventListener('pointercancel',()=>{sx=null});
 if(!calm)eat.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;box.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));box.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
 for(const g of $('.shelf .art')){g.addEventListener('pointerenter',()=>g.classList.add('cheer'));g.addEventListener('animationend',e=>e.animationName==='cheer'&&g.classList.remove('cheer'))}
