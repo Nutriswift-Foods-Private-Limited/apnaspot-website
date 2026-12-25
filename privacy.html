@@ -64,35 +64,38 @@ a:focus-visible{outline:3px solid #F3EBDD;outline-offset:4px;border-radius:4px}
 <h2>What we measure</h2>
 <p>We use Google Analytics to see how many people visit, roughly which city they are in, what kind of device they use, how they found us, whether they tap our links, and whether they open or finish the sign-up form. We never send Google the name or number you type in. It helps us plan our opening.</p>
 <p>We also use the Meta Pixel on our home page. It tells Meta, the company behind Facebook and Instagram, that someone visited the page or signed up. This shows us which adverts work, and lets us show Apna Spot adverts to people who have visited. We never send Meta the name or number you type in.</p>
+<p>On our home page we also use Microsoft Clarity. It records how visitors use the page, such as scrolling, taps and mouse movements, and shows us heatmaps and replays of visits. This helps us find parts that are confusing or don't work. What you type in the sign-up form is hidden before it is sent, so we never see your name or number in a recording.</p>
 <h2>Cookies</h2>
 <p>Google Analytics saves small cookies in your browser so it can tell a new visit from a returning one. We have switched off Google's advertising cookies.</p>
 <p>The Meta Pixel saves advertising cookies. Meta may match your visit to your Facebook or Instagram account and use it as its own policy describes. If your device is set to a European time zone, we don't load the Meta Pixel, and analytics cookies are off too.</p>
+<p>Microsoft Clarity saves cookies so it can join the steps of one visit together and recognise a return visit. Microsoft may also set its own cookie. We have told Clarity not to use your visit for advertising. We don't load Clarity on devices set to a European time zone.</p>
 
 <h2>Who else is involved</h2>
 <p>Google processes the analytics data and supplies the lettering on this page. GitHub hosts the site. Both receive your IP address when the page loads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites like ours</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 <p>Meta receives your IP address, your browser details and the page address through the Meta Pixel. See the <a href="https://www.facebook.com/privacy/policy/">Meta privacy policy</a>.</p>
+<p>Microsoft receives your IP address, your browser details and the recording through Clarity. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>.</p>
 
 <h2>How to say no</h2>
 <p>You can block or clear cookies in your browser settings, or install <a href="https://tools.google.com/dlpage/gaoptout">Google's Analytics opt-out add-on</a>. The site works the same without them.</p>
-<p>To stop the Meta Pixel on this site, use this button. Your choice is saved in this browser. You can also change how Meta uses activity from other sites in your Facebook or Instagram ad settings.</p>
-<button class="opt" type="button">Turn off Meta Pixel</button>
+<p>To stop the Meta Pixel and Microsoft Clarity on this site, use this button. Your choice is saved in this browser. You can also change how Meta uses activity from other sites in your Facebook or Instagram ad settings.</p>
+<button class="opt" type="button">Turn off Meta Pixel and Clarity</button>
 <p class="said" role="status"></p>
 <h2>Questions and complaints</h2>
 <p>Email Nutriswift Foods Private Limited at <a href="mailto:hello@apnaspot.co">hello@apnaspot.co</a>, or message Apna Spot on <a href="https://www.instagram.com/apnaspot.official/">Instagram</a>.</p>
-<p class="date">Last updated 23 December 2026<br>&copy; 2026 Nutriswift Foods Private Limited</p>
+<p class="date">Last updated 25 December 2026<br>&copy; 2026 Nutriswift Foods Private Limited</p>
 </main>
 <script>
-const opt=document.querySelector('.opt'),said=document.querySelector('.said'),K='apna-no-pixel';
+const opt=document.querySelector('.opt'),said=document.querySelector('.said'),K='apna-no-pixel',both='Meta Pixel and Clarity';
 const off=()=>{try{return localStorage.getItem(K)==='1'}catch{return false}};
-const label=()=>{opt.textContent=off()?'Turn Meta Pixel back on':'Turn off Meta Pixel'};
+const label=()=>{opt.textContent=off()?'Turn '+both+' back on':'Turn off '+both};
 opt.addEventListener('click',()=>{
   try{
     if(off())localStorage.removeItem(K);
     else{
       localStorage.setItem(K,'1');
-      for(const c of ['_fbp','_fbc'])for(const d of ['','; domain=.'+location.hostname])document.cookie=c+'=; max-age=0; path=/'+d;
+      for(const c of ['_fbp','_fbc','_clck','_clsk'])for(const d of ['','; domain=.'+location.hostname])document.cookie=c+'=; max-age=0; path=/'+d;
     }
-    label();said.textContent=off()?'The Meta Pixel is off in this browser.':'The Meta Pixel is on in this browser.';
+    label();said.textContent=both+(off()?' are now off in this browser.':' are now on in this browser.');
   }catch{said.textContent='Your browser blocked this change. Block cookies in your browser settings instead.'}
 });
 label();

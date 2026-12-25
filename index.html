@@ -26,6 +26,18 @@
   fbq('track','PageView');
 })();
 </script>
+<!-- Microsoft Clarity: anonymous heatmaps and visit recordings, home page only. Typed details and the thank-you name are hidden; advertising use is refused; off in Europe and for anyone who opts out -->
+<script>
+(()=>{
+  let off=navigator.globalPrivacyControl===true;
+  try{off=off||localStorage.getItem('apna-no-pixel')==='1'}catch{}
+  try{off=off||/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch{}
+  if(off)return;
+  window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};
+  clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+  const s=document.createElement('script');s.async=true;s.src='https://www.clarity.ms/tag/zyoxzl4eiv';document.head.append(s);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apna Spot | New Cafe Coming Soon in Bhubaneswar</title>
 <meta name="description" content="Apna Spot is a new cafe and hangout coming soon to Bhubaneswar, Odisha. Save your spot to get our opening date and early bird offers first, on WhatsApp.">
@@ -695,7 +707,7 @@ summary:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-r
 <button class="later" type="button">Maybe later</button>
 </form>
 </div>
-<div class="thanks" hidden>
+<div class="thanks" data-clarity-mask="true" hidden>
 <div class="top"><svg class="eye" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="35.39" fill="none" stroke="#1F1F1C" stroke-width="25.23"/><circle cx="50" cy="50" r="12.48" fill="#4F5B30"/></svg><h2 tabindex="-1">Your spot is saved</h2></div>
 <p class="lead">We&rsquo;ll WhatsApp you before we open. Bring the gang.</p>
 <button class="send bye" type="button">Done</button>
@@ -716,8 +728,8 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 // sign-up pop-up: opens by itself once, then only from the button or apnaspot.co/#join
 const pop=document.querySelector('.pop'),form=pop.querySelector('form'),send=form.querySelector('.send'),KEY='apna-popup';
 const seen=v=>{try{if(v)localStorage.setItem(KEY,v);return localStorage.getItem(KEY)}catch{return v||null}};
-// counts for Google Analytics: how the pop-up opened and that a sign-up was saved, never the name or number
-const count=(name,how)=>window.gtag?.('event',name,{method:how});
+// counts for Google Analytics and Clarity: how the pop-up opened and that a sign-up was saved, never the name or number
+const count=(name,how)=>{window.gtag?.('event',name,{method:how});window.clarity?.('event',name)};
 let how='';
 const openPop=by=>{if(!pop.open){pop.showModal();seen(seen()||'seen');how=by;count('signup_open',by)}};
 for(const j of document.querySelectorAll('.join'))j.addEventListener('click',()=>{openPop(j.closest('.bar')?'top bar':j.closest('.last')?'page end':'first screen');if(matchMedia('(hover:hover)').matches&&!pop.querySelector('.ask').hidden)form.elements.name.focus()});
